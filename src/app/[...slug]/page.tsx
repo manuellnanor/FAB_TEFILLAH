@@ -169,7 +169,7 @@ export default async function ContentPage({
           <h2>{page.cta}</h2>
         </div>
         <Link
-          className="contact-circle"
+          className="inner-cta-link"
           href={
             isContact
               ? "mailto:hello@fabproperties.com"

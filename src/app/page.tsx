@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { HeroSlider } from "@/components/hero-slider";
+import { PropertyUpdatesForm } from "@/components/property-updates-form";
 import { SiteHeader } from "@/components/site-header";
 
 const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
@@ -9,25 +10,34 @@ const Arrow = ({ diagonal = false }: { diagonal?: boolean }) => (
 
 const properties = [
   {
-    name: "The Heights Cottages",
-    location: "Aburi, Eastern Region",
-    price: "From $185,000",
+    name: "On Sale",
+    subtitle: "Full property ownership",
+    duration:
+      "Own it outright and make it yours today. Perfect for customers looking for full ownership with no ongoing payments.",
+    price: "$170,000.00",
     image: "/property-cottage.png",
-    tag: "4 bedroom",
+    tag: "Own your home",
+    href: "/properties/the-heights-cottages",
   },
   {
-    name: "The Heights Bungalows",
-    location: "Aburi, Eastern Region",
-    price: "From $165,000",
+    name: "Long-Term Leasing",
+    subtitle: "Settle in for the future",
+    duration:
+      "Secure stability and peace of mind with our long-term leasing options—ideal for those looking to settle in and stay for the future.",
+    price: "From $800.00 – $1,200.00 / month",
     image: "/property-bungalow.png",
-    tag: "3 bedroom",
+    tag: "Long-term living",
+    href: "/services/rental-properties",
   },
   {
-    name: "Short Hills Village",
-    location: "Ayi Mensah, Accra",
-    price: "From $240,000",
+    name: "Short-Term Rentals",
+    subtitle: "Flexible stays, your way",
+    duration:
+      "Enjoy convenience and flexibility with our short-term leasing options—perfect for temporary stays, transitional living, or flexible lifestyles.",
+    price: "$120.00 – $250.00 / night",
     image: "/hero-estate.png",
-    tag: "Private estate",
+    tag: "Flexible stays",
+    href: "/services/rental-properties",
   },
 ];
 
@@ -116,23 +126,14 @@ export default function Home() {
               className={`property-card property-card-${index + 1}`}
               id={
                 index === 0
-                  ? "cottages"
+                  ? "for-sale"
                   : index === 1
-                    ? "bungalows"
-                    : "short-hills"
+                    ? "long-term"
+                    : "short-term"
               }
               key={property.name}
             >
-              <Link
-                href={
-                  index === 0
-                    ? "/properties/the-heights-cottages"
-                    : index === 1
-                      ? "/properties/the-heights-bungalows"
-                      : "/properties/short-hills-village"
-                }
-                aria-label={`View ${property.name}`}
-              >
+              <Link href={property.href} aria-label={`View ${property.name}`}>
                 <div className="property-image-wrap">
                   <Image
                     src={property.image}
@@ -149,18 +150,33 @@ export default function Home() {
                 <div className="property-info">
                   <div>
                     <h3>{property.name}</h3>
-                    <p>{property.location}</p>
+                    <p>{property.subtitle}</p>
                   </div>
-                  <p className="property-price">{property.price}</p>
                 </div>
               </Link>
+              <div className="property-details">
+                <details>
+                  <summary>
+                    <span>Duration</span>
+                    <span className="detail-chevron" aria-hidden="true" />
+                  </summary>
+                  <p>{property.duration}</p>
+                </details>
+                <details>
+                  <summary>
+                    <span>Pricing</span>
+                    <span className="detail-chevron" aria-hidden="true" />
+                  </summary>
+                  <p>{property.price}</p>
+                </details>
+              </div>
             </article>
           ))}
         </div>
         <div className="property-footer">
-          <span>03 signature communities</span>
+          <span>03 ways to find your place</span>
           <Link href="/properties/the-heights-cottages">
-            Explore properties <Arrow />
+            Explore available homes <Arrow />
           </Link>
         </div>
       </section>
@@ -267,21 +283,20 @@ export default function Home() {
             className="cover-image"
             sizes="(max-width: 850px) 100vw, 45vw"
           />
-          <div className="leadership-badge">
-            <strong>15+</strong>
-            <span>Years of property expertise</span>
-          </div>
         </div>
       </section>
 
       <section className="contact" id="contact">
-        <p className="eyebrow light">Your next chapter</p>
+        <p className="eyebrow light">Stay in the know</p>
         <div className="contact-main">
-          <h2>Let&apos;s find your place.</h2>
-          <Link className="contact-circle" href="/contact">
-            <span>Start a conversation</span>
-            <Arrow diagonal />
-          </Link>
+          <div className="contact-heading">
+            <h2>Let&apos;s find your place.</h2>
+            <p>
+              Be first to hear about new listings, upcoming open houses, and
+              opportunities across our communities.
+            </p>
+          </div>
+          <PropertyUpdatesForm />
         </div>
         <footer>
           <Link className="brand footer-brand" href="/">
